@@ -19,3 +19,6 @@ A identidade visual utiliza assets/images/logo.png (caracol azul), também usado
 - `css/style.css`: estilos e responsividade.
 - `js/script.js`: funcionalidades.
 - `assets/images/logo.png`: identidade visual e favicon.
+
+### Mensagens
+WhatsApp: números brasileiros com DDD recebem +55 automaticamente; use +DDI para números internacionais. Instagram: abrir conversa via ig.me e copiar texto separadamente. O envio exige confirmação manual. Mensagens vencidas são sinalizadas ao retornar ao site.

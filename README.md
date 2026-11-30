@@ -22,3 +22,9 @@ A identidade visual utiliza assets/images/logo.png (caracol azul), também usado
 
 ### Mensagens
 WhatsApp: números brasileiros com DDD recebem +55 automaticamente; use +DDI para números internacionais. Instagram: abrir conversa via ig.me e copiar texto separadamente. O envio exige confirmação manual. Mensagens vencidas são sinalizadas ao retornar ao site.
+
+## Contas conectadas
+A seção de integrações informa o estado real (não conectado) e aponta para a documentação oficial. Não há autenticação OAuth, backend, envio automático ou coleta de credenciais nesta versão. Para implementar envio real, é necessário registrar um aplicativo Meta, obter permissões, implementar autorização oficial e armazenamento seguro no servidor, e criar um agendador persistente que respeite as regras de mensagens. Contas pessoais não são suportadas para esse tipo de envio pelas APIs oficiais. O fluxo manual anterior permanece.
+
+## Layout responsivo
+Menu em grade no celular, formulários em coluna, planilhas com rolagem própria e lembretes adaptados à altura da tela.

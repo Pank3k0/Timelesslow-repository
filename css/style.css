@@ -31,3 +31,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(hover:none){button:hover,.about-grid .card:hover{transform:none}}
 
 .sheet-hint{display:none}@media(max-width:760px){.sheet-hint{display:block;font-size:12px}}
+
+/* Controles de notificações e alarme */
+header{flex-wrap:wrap;gap:8px}#enableNotifications{font-size:.8rem}#ringPanel{z-index:1000;max-width:calc(100vw - 24px);overflow-wrap:anywhere}#ringPanel[hidden]{display:none!important}#ringPanel button{min-height:44px;margin-top:6px}

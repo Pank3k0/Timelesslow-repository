@@ -28,3 +28,8 @@ A seção de integrações informa o estado real (não conectado) e aponta para 
 
 ## Layout responsivo
 Menu em grade no celular, formulários em coluna, planilhas com rolagem própria e lembretes adaptados à altura da tela.
+
+### Alarmes contínuos e notificações do dispositivo
+- O toque personalizado (até 30 s) ou padrão repete até pressionar **Desativar alarme**. O teste padrão dura apenas 3 s. Alarmes simultâneos entram em fila.
+- Clique em **Ativar notificações** e autorize no navegador. Uma notificação de teste confirma a configuração quando suportada. O service worker permite notificações nativas em navegadores móveis compatíveis via HTTPS (GitHub Pages). No iOS, pode ser necessário instalar o site na tela de início; suporte depende do navegador/sistema.
+- O site precisa permanecer em execução para detectar horários. O navegador pode suspender abas em segundo plano e bloquear áudio automático; nesse caso use Reproduzir. Não há push remoto ou garantia de funcionamento com o site fechado ou aparelho bloqueado. Abrir a notificação retorna ao site; desligue o alarme no painel.

@@ -34,3 +34,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* Controles de notificações e alarme */
 header{flex-wrap:wrap;gap:8px}#enableNotifications{font-size:.8rem}#ringPanel{z-index:1000;max-width:calc(100vw - 24px);overflow-wrap:anywhere}#ringPanel[hidden]{display:none!important}#ringPanel button{min-height:44px;margin-top:6px}
+
+/* Notificações compactas, sem ocupar toda a tela do celular. */
+.toast{left:auto;right:12px;bottom:calc(12px + env(safe-area-inset-bottom, 0px));width:max-content;max-width:min(280px,calc(100vw - 24px));padding:9px 12px;font-size:12px;line-height:1.4;overflow-wrap:anywhere;box-shadow:0 6px 20px #0004}
+#ringPanel{left:auto;right:12px;bottom:calc(12px + env(safe-area-inset-bottom, 0px));width:min(300px,calc(100vw - 24px));max-width:300px;margin:0;padding:12px;background:var(--panel);border-color:var(--accent);border-radius:12px;max-height:45vh;overflow:auto}
+#ringPanel h3{font-size:14px;margin:0 0 5px;line-height:1.3}
+#ringPanel p{font-size:13px;margin:0 0 5px;line-height:1.4;overflow-wrap:anywhere}
+#ringPanel button{font-size:12px;padding:5px 8px;margin-top:4px;min-height:44px}
+#enableNotifications{font-size:12px;padding:6px 9px;min-height:36px}
+@media(max-width:760px){#enableNotifications{min-height:44px}#ringPanel{width:min(280px,calc(100vw - 24px))}}

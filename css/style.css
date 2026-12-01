@@ -44,18 +44,23 @@ header{flex-wrap:wrap;gap:8px}#enableNotifications{font-size:.8rem}#ringPanel{z-
 #enableNotifications{font-size:12px;padding:6px 9px;min-height:36px}
 @media(max-width:760px){#enableNotifications{min-height:44px}#ringPanel{width:min(280px,calc(100vw - 24px))}}
 
-/* Feedback localizado: borda azul, sem deslocar ou animar o painel. */
-button{outline:1px solid transparent;outline-offset:2px;transition:border-color .18s ease,outline-color .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease}
-@media(hover:hover){button:not(:disabled):hover{outline-color:var(--accent);box-shadow:0 0 10px #38bdf833}}
-button:not(:disabled):active{outline-color:var(--accent);box-shadow:0 0 0 3px #38bdf844}
+/* Feedback localizado: fade-in e fade-out apenas no brilho da borda. */
+button{outline:1px solid transparent;outline-offset:2px;transform:none!important;transition:outline-color .2s ease,border-color .2s ease!important}
+@media(hover:hover){button:not(:disabled):hover{outline-color:#38bdf855}}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-button.button-pulse{animation:button-border-pulse .45s ease-out}
-@keyframes button-border-pulse{0%{outline-color:var(--accent);box-shadow:0 0 0 0 #38bdf888}55%{outline-color:var(--accent);box-shadow:0 0 0 4px #38bdf844}100%{box-shadow:0 0 0 6px #38bdf800}}
-@media(prefers-reduced-motion:reduce){button.button-pulse{animation:none!important}}
-
-/* Interface estática: somente o contorno do botão recebe animação. */
+button.button-pulse:not(:disabled){animation:button-border-fade .68s ease-in-out}
+@keyframes button-border-fade{
+  0%,100%{box-shadow:0 0 0 2px #38bdf800,0 0 12px 2px #38bdf800}
+  45%{box-shadow:0 0 0 2px #38bdf8e6,0 0 12px 2px #38bdf865}
+}
+body.light button.button-pulse:not(:disabled){animation-name:button-border-fade-light}
+@keyframes button-border-fade-light{
+  0%,100%{box-shadow:0 0 0 2px #087cae00,0 0 12px 2px #087cae00}
+  45%{box-shadow:0 0 0 2px #087caee6,0 0 12px 2px #087cae65}
+}
+/* Interface estática: nenhum fade ou deslocamento do painel. */
 html{scroll-behavior:auto!important}
 body,body *:not(button),body *::before,body *::after{animation:none!important;transition:none!important}
 .about-grid .card:hover{transform:none}
-button{transition:outline-color .18s ease,box-shadow .18s ease,border-color .18s ease!important;transform:none!important}
 button:not(.button-pulse){animation:none!important}
+@media(prefers-reduced-motion:reduce){button{animation:none!important;transition:none!important}}

@@ -52,3 +52,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button.button-pulse{animation:button-border-pulse .45s ease-out}
 @keyframes button-border-pulse{0%{outline-color:var(--accent);box-shadow:0 0 0 0 #38bdf888}55%{outline-color:var(--accent);box-shadow:0 0 0 4px #38bdf844}100%{box-shadow:0 0 0 6px #38bdf800}}
 @media(prefers-reduced-motion:reduce){button.button-pulse{animation:none!important}}
+
+/* Interface estática: somente o contorno do botão recebe animação. */
+html{scroll-behavior:auto!important}
+body,body *:not(button),body *::before,body *::after{animation:none!important;transition:none!important}
+.about-grid .card:hover{transform:none}
+button{transition:outline-color .18s ease,box-shadow .18s ease,border-color .18s ease!important;transform:none!important}
+button:not(.button-pulse){animation:none!important}

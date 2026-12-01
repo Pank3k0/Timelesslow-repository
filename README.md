@@ -5,7 +5,7 @@ Toques: importe áudio de até 30 segundos ao criar um lembrete. O áudio fica n
 
 Nova aba Sobre o Timelesslow: propósito, origem, benefícios, limitações e atalhos para as ferramentas.
 
-A identidade visual utiliza assets/images/logo.png (caracol azul), também usado como favicon.
+A identidade visual utiliza assets/images/logo.png (caracol em degradê laranja neon e vermelho), também usado como favicon.
 
 ## Publicação no GitHub Pages
 
@@ -42,3 +42,6 @@ O contorno dos botões aumenta e diminui suavemente em 1,5 segundo (750 ms de en
 
 ## Timelesslow 2.0
 Painel com rotina, métricas, calendário, tarefas, gráfico semanal, notas rápidas e timer. Menu por categorias, recolhível no celular. Modo foco com pausas configuráveis; notas com edição e pesquisa; rotina semanal (sem alarmes próprios); Kanban com arrastar e seletor; metas por etapas; finanças locais; estatísticas reais; personalização de cartões e exportação JSON (sem áudio e sem restauração automática). As notas usam texto simples; não há sons ambientes. O armazenamento `chronos` e o IndexedDB de áudio foram mantidos. Os novos módulos são `css/workspace.css` e `js/workspace.js`. Atualize todos os arquivos no GitHub, incluindo `sw.js`. O site continua sem login, sincronização ou envio automático. Alarmes exigem página ativa. O fade de borda de 1,5 s foi preservado.
+
+## Identidade neon (2.0.2)
+Paleta da referência: #FFAC04 → #FF5C00 → #FF0800. Caracol, botões principais e gráficos usam o degradê; links e textos de destaque usam tons laranja com contraste por tema. Mantidos o fade de borda de 1,5 s, os dados locais e as funcionalidades. Atualize todos os arquivos, incluindo a logo e o index.html (caminhos relativos versionados).

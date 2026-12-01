@@ -48,15 +48,15 @@ header{flex-wrap:wrap;gap:8px}#enableNotifications{font-size:.8rem}#ringPanel{z-
 button{outline:1px solid transparent;outline-offset:2px;transform:none!important;transition:outline-color .2s ease,border-color .2s ease!important}
 @media(hover:hover){button:not(:disabled):hover{outline-color:#38bdf855}}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-button.button-pulse:not(:disabled){animation:button-border-fade .68s ease-in-out}
+button.button-pulse:not(:disabled){animation:button-border-fade 1.5s ease-in-out}
 @keyframes button-border-fade{
   0%,100%{box-shadow:0 0 0 2px #38bdf800,0 0 12px 2px #38bdf800}
-  45%{box-shadow:0 0 0 2px #38bdf8e6,0 0 12px 2px #38bdf865}
+  50%{box-shadow:0 0 0 2px #38bdf8e6,0 0 12px 2px #38bdf865}
 }
 body.light button.button-pulse:not(:disabled){animation-name:button-border-fade-light}
 @keyframes button-border-fade-light{
   0%,100%{box-shadow:0 0 0 2px #087cae00,0 0 12px 2px #087cae00}
-  45%{box-shadow:0 0 0 2px #087caee6,0 0 12px 2px #087cae65}
+  50%{box-shadow:0 0 0 2px #087caee6,0 0 12px 2px #087cae65}
 }
 /* Interface estática: nenhum fade ou deslocamento do painel. */
 html{scroll-behavior:auto!important}

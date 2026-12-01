@@ -33,3 +33,12 @@ Menu em grade no celular, formulários em coluna, planilhas com rolagem própria
 - O toque personalizado (até 30 s) ou padrão repete até pressionar **Desativar alarme**. O teste padrão dura apenas 3 s. Alarmes simultâneos entram em fila.
 - Clique em **Ativar notificações** e autorize no navegador. Uma notificação de teste confirma a configuração quando suportada. O service worker permite notificações nativas em navegadores móveis compatíveis via HTTPS (GitHub Pages). No iOS, pode ser necessário instalar o site na tela de início; suporte depende do navegador/sistema.
 - O site precisa permanecer em execução para detectar horários. O navegador pode suspender abas em segundo plano e bloquear áudio automático; nesse caso use Reproduzir. Não há push remoto ou garantia de funcionamento com o site fechado ou aparelho bloqueado. Abrir a notificação retorna ao site; desligue o alarme no painel.
+
+## Atualização de interface
+Removidas animações de painel e rolagem suave; apenas os contornos dos botões animam. Os caminhos CSS/JS incluem versão para evitar cache antigo.
+
+### Brilho com fade
+O contorno dos botões aumenta e diminui suavemente em 1,5 segundo (750 ms de entrada e 750 ms de saída), sem animar o painel, alterar sua opacidade ou deslocar o conteúdo. Respeita a preferência por movimento reduzido. Atualize index.html e css/style.css juntos para evitar cache antigo.
+
+## Timelesslow 2.0
+Painel com rotina, métricas, calendário, tarefas, gráfico semanal, notas rápidas e timer. Menu por categorias, recolhível no celular. Modo foco com pausas configuráveis; notas com edição e pesquisa; rotina semanal (sem alarmes próprios); Kanban com arrastar e seletor; metas por etapas; finanças locais; estatísticas reais; personalização de cartões e exportação JSON (sem áudio e sem restauração automática). As notas usam texto simples; não há sons ambientes. O armazenamento `chronos` e o IndexedDB de áudio foram mantidos. Os novos módulos são `css/workspace.css` e `js/workspace.js`. Atualize todos os arquivos no GitHub, incluindo `sw.js`. O site continua sem login, sincronização ou envio automático. Alarmes exigem página ativa. O fade de borda de 1,5 s foi preservado.

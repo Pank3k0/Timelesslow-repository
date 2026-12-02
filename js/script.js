@@ -1,4 +1,17 @@
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};let state;try{state=JSON.parse(localStorage.chronos)}catch{}state=state||{events:[],tasks:[],messages:[],sheet:[['Atividade','Categoria','Valor'],['Material','Estudos','25'],['Transporte','Pessoal','12'],['Total','','=SUM(C2:C3)']],theme:'dark',notified:[]};state.notified??=[];let page='Visão geral',month=new Date(),selected=today();const save=()=>localStorage.chronos=JSON.stringify(state);function toast(t){let e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),4000)}function theme(){document.body.classList.toggle('light',state.theme==='light')}theme();$('#theme').onclick=()=>{state.theme=state.theme==='light'?'dark':'light';theme();save()};initWorkspace();function go(p){page=p;render();if($('#nav').classList.contains('expanded'))toggleNav()}function remove(type,id){if(type==='events')audioStore('delete',id).catch(()=>{});state[type]=state[type].filter(x=>x.id!==id);save();render()}function newEvent(){resetAudio();let f=$('#eventForm');f.reset();f.date.value=selected;f.time.value='09:00';$('#modal').showModal()}let pendingAudio=null,previewUrl=null,validation=0,checking=false,activeSound=null,ringTimer=null;const submitAlarm=$('#eventForm button.primary');
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};let state;try{state=JSON.parse(localStorage.chronos)}catch{}state=state||{events:[],tasks:[],messages:[],sheet:[['Atividade','Categoria','Valor'],['Material','Estudos','25'],['Transporte','Pessoal','12'],['Total','','=SUM(C2:C3)']],theme:'dark',notified:[]};state.notified??=[];let page='Visão geral',month=new Date(),selected=today();const save=()=>localStorage.chronos=JSON.stringify(state);function toast(t){let e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),4000)}function theme(){document.body.classList.toggle('light',state.theme==='light')}theme();let themeChanging=false;
+$('#theme').onclick=async()=>{
+ if(themeChanging)return;
+ const next=document.body.classList.contains('light')?'dark':'light';
+ const apply=()=>{state.theme=next;theme();save()};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate){apply();return}
+ themeChanging=true;
+ const veil=document.createElement('div');veil.className='theme-veil';veil.setAttribute('aria-hidden','true');veil.style.background=getComputedStyle(document.body).backgroundColor;document.body.append(veil);
+ try{
+ await veil.animate([{opacity:0},{opacity:1}],{duration:400,easing:'ease-in-out',fill:'forwards'}).finished;
+ apply();
+ await veil.animate([{opacity:1},{opacity:0}],{duration:600,easing:'ease-in-out',fill:'forwards'}).finished;
+ }catch(e){apply()}finally{veil.remove();themeChanging=false}
+};initWorkspace();function go(p){page=p;render();if($('#nav').classList.contains('expanded'))toggleNav()}function remove(type,id){if(type==='events')audioStore('delete',id).catch(()=>{});state[type]=state[type].filter(x=>x.id!==id);save();render()}function newEvent(){resetAudio();let f=$('#eventForm');f.reset();f.date.value=selected;f.time.value='09:00';$('#modal').showModal()}let pendingAudio=null,previewUrl=null,validation=0,checking=false,activeSound=null,ringTimer=null;const submitAlarm=$('#eventForm button.primary');
 const dbAudio=new Promise((resolve,reject)=>{const r=indexedDB.open('chronos-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('tones');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});dbAudio.catch(()=>{});
 async function audioStore(mode,id,blob){let db=await dbAudio;return new Promise((resolve,reject)=>{let tx=db.transaction('tones',mode==='get'?'readonly':'readwrite'),store=tx.objectStore('tones'),r=mode==='get'?store.get(id):mode==='put'?store.put(blob,id):store.delete(id);tx.oncomplete=()=>resolve(r.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}
 function resetAudio(){validation++;checking=false;pendingAudio=null;submitAlarm.disabled=false;$('#alarmFile').value='';let a=$('#audioPreview');a.pause();a.removeAttribute('src');a.load();a.hidden=true;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=null;$('#clearAudio').hidden=true;$('#audioStatus').textContent='Importe um áudio de até 30 segundos. O alarme repetirá até ser desligado.'}
@@ -13,7 +26,22 @@ function updateNotificationButton(){let b=$('#enableNotifications');if('Notifica
 $('#enableNotifications').onclick=prepareNotifications;updateNotificationButton();
 if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('./sw.js').then(async r=>{notificationRegistration=await navigator.serviceWorker.ready}).catch(()=>{});
 async function deviceNotification(title,body,id){if(!('Notification' in window)||Notification.permission!=='granted')return;let options={body,tag:'timelesslow-alarm-'+id,icon:new URL('assets/images/logo.png?v=2.0.2-neon',document.baseURI).href,data:{id},requireInteraction:id!=='test'};try{if(notificationRegistration){await notificationRegistration.showNotification(title,options);if(id!=='test'&&currentAlarm?.id!==id)closeAlarmNotification(id)}else{let n=new Notification(title,options);localNotifications.set(id,n);n.onclick=()=>{window.focus();n.close()};if(id!=='test'&&currentAlarm?.id!==id)closeAlarmNotification(id)}}catch{toast('Notificação do aparelho indisponível neste navegador.')}}
-function defaultTone(){let rate=22050,n=rate*3,b=new ArrayBuffer(44+n*2),v=new DataView(b);let str=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));str(0,'RIFF');v.setUint32(4,b.byteLength-8,true);str(8,'WAVE');str(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++){let t=i/rate,q=t%0.75,amp=q<0.45?Math.min(q*20,1)*Math.exp(-q*5):0;v.setInt16(44+i*2,Math.sin(t*2*Math.PI*660)*amp*10000,true)}return new Blob([b],{type:'audio/wav'})}
+// Timelesslow Pulse: original three-second melodic chime.
+function defaultTone(){
+  const rate=22050,n=rate*3,b=new ArrayBuffer(44+n*2),v=new DataView(b);
+  const str=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  str(0,'RIFF');v.setUint32(4,b.byteLength-8,true);str(8,'WAVE');str(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,n*2,true);
+  const notes=[[0,72],[.25,76],[.5,79],[.875,81],[1.5,79],[1.75,76],[2,74],[2.375,72]];
+  for(let i=0;i<n;i++){
+    const t=i/rate;let sample=0;
+    for(const [on,midi] of notes){const q=t-on;if(q<0||q>=.55)continue;const f=440*2**((midi-69)/12),phase=2*Math.PI*f*q;
+      const env=Math.min(q/.018,1)*Math.exp(-q*6)*Math.min((.55-q)/.08,1);
+      sample+=env*(Math.sin(phase)*.78+Math.sin(phase*2)*.16+Math.sin(phase*3)*.06);
+    }
+    v.setInt16(44+i*2,Math.round(Math.max(-1,Math.min(1,sample*.48))*32767),true);
+  }
+  return new Blob([b],{type:'audio/wav'});
+}
 function playRing(blob,title,id=null){if(currentAlarm&&id!==null){alarmQueue.push({blob,title,id});return}if(currentAlarm&&id===null){toast('Desative o alarme atual antes de testar.');return}stopRing(false);currentAlarm={id,title};let url=URL.createObjectURL(blob||defaultTone());let a=new Audio(url);activeSound=a;a.dataset.url=url;a.loop=id!==null;$('#ringTitle').textContent=title;$('#ringPanel').hidden=false;if(id===null)a.onended=()=>stopRing();a.play().catch(()=>{if(activeSound===a)$('#ringTitle').textContent=title+' — toque em Reproduzir';});if(id===null)ringTimer=setTimeout(()=>stopRing(),3500);else deviceNotification('🔔 Timelesslow — Lembrete',title,id)}
 $('#enableAudio').onclick=()=>playRing(null,'Teste de alarme');
 async function ringEvent(x){let blob=null;if(x.hasAudio){try{blob=await audioStore('get',x.id)}catch{}}playRing(blob,x.title,x.id)}

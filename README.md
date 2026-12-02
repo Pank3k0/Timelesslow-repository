@@ -48,3 +48,6 @@ Paleta da referência: #FFAC04 → #FF5C00 → #FF0800. Caracol, botões princip
 
 ### Tema Blush (2.0.3)
 Tema claro rosado com destaques suaves; tema escuro neon preservado. A troca de tema usa fade de 600 ms, somente no botão de alternância, e respeita a preferência por movimento reduzido.
+
+### Timelesslow Pulse
+Novo toque padrão original de 3 segundos, com oito notas, timbre digital suave e ritmo animado. O teste toca uma vez; lembretes repetem até desativar.

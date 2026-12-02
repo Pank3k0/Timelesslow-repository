@@ -45,3 +45,6 @@ Painel com rotina, métricas, calendário, tarefas, gráfico semanal, notas ráp
 
 ## Identidade neon (2.0.2)
 Paleta da referência: #FFAC04 → #FF5C00 → #FF0800. Caracol, botões principais e gráficos usam o degradê; links e textos de destaque usam tons laranja com contraste por tema. Mantidos o fade de borda de 1,5 s, os dados locais e as funcionalidades. Atualize todos os arquivos, incluindo a logo e o index.html (caminhos relativos versionados).
+
+### Tema Blush (2.0.3)
+Tema claro rosado com destaques suaves; tema escuro neon preservado. A troca de tema usa fade de 600 ms, somente no botão de alternância, e respeita a preferência por movimento reduzido.

@@ -5,3 +5,17 @@ header{gap:12px}header .logo{margin-right:auto}.hero{padding:30px 20px}.hero h1{
 @media(max-width:360px){.cards{grid-template-columns:1fr}.metric-card .metric{font-size:25px}.welcome{padding:12px}.nav-group button{font-size:11px}.dashboard-heading h3{font-size:15px}}
 
 .metric-card:before,.timeline-dot{background:var(--neon-gradient)}
+
+body.light .welcome{background:radial-gradient(ellipse at right,#f5c6d777,transparent 68%),var(--panel)}
+body.light .tag{background:#f8dfe8;color:var(--accent)}
+body.light .bar-track i{background:linear-gradient(0deg,#fbd4cf,#e995ac)}
+
+/* Tema claro final: rosa visível, não apenas branco quente. */
+body.light{--bg:#fae8ef;--panel:#fff7fa;--line:#e6b9ca;--text:#402632;--muted:#795060;--accent:#a8325a;--neon-gradient:linear-gradient(105deg,#f8c5d4,#ed9ab5);--neon-glow:#d56a88;background:var(--bg)}
+body.light .shell,body.light main{background:var(--bg)}
+body.light .card,body.light aside,body.light dialog,body.light input,body.light select,body.light textarea{background:var(--panel)}
+body.light .hero{background:radial-gradient(ellipse at top,#efabc5 0%,transparent 80%),var(--bg)}
+body.light .welcome{background:linear-gradient(115deg,#fff7fa,#f2c5d7)}
+body.light .primary{background:var(--neon-gradient);color:#552037;border:1px solid #df95ae}
+body.light nav button.active{background:#f1c5d7}
+body.light button:not(:disabled):hover{outline-color:#d56a8870}

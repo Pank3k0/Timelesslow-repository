@@ -1,13 +1,16 @@
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};let state;try{state=JSON.parse(localStorage.chronos)}catch{}state=state||{events:[],tasks:[],messages:[],sheet:[['Atividade','Categoria','Valor'],['Material','Estudos','25'],['Transporte','Pessoal','12'],['Total','','=SUM(C2:C3)']],theme:'dark',notified:[]};state.notified??=[];let page='Visão geral',month=new Date(),selected=today();const save=()=>localStorage.chronos=JSON.stringify(state);function toast(t){let e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),4000)}function theme(){document.body.classList.toggle('light',state.theme==='light')}theme();let themeChanging=false;
 $('#theme').onclick=async()=>{
  if(themeChanging)return;
- const next=state.theme==='light'?'dark':'light';
+ const next=document.body.classList.contains('light')?'dark':'light';
  const apply=()=>{state.theme=next;theme();save()};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate){apply();return}
  themeChanging=true;
- const veil=document.createElement('div');veil.className='theme-veil';veil.setAttribute('aria-hidden','true');veil.style.background=next==='light'?'#fff5f7':'#100e0e';document.body.append(veil);
- try{await veil.animate([{opacity:0},{opacity:1}],{duration:250,easing:'ease-in-out',fill:'forwards'}).finished;apply();await veil.animate([{opacity:1},{opacity:0}],{duration:350,easing:'ease-in-out',fill:'forwards'}).finished}
- finally{veil.remove();themeChanging=false}
+ const veil=document.createElement('div');veil.className='theme-veil';veil.setAttribute('aria-hidden','true');veil.style.background=getComputedStyle(document.body).backgroundColor;document.body.append(veil);
+ try{
+ await veil.animate([{opacity:0},{opacity:1}],{duration:400,easing:'ease-in-out',fill:'forwards'}).finished;
+ apply();
+ await veil.animate([{opacity:1},{opacity:0}],{duration:600,easing:'ease-in-out',fill:'forwards'}).finished;
+ }catch(e){apply()}finally{veil.remove();themeChanging=false}
 };initWorkspace();function go(p){page=p;render();if($('#nav').classList.contains('expanded'))toggleNav()}function remove(type,id){if(type==='events')audioStore('delete',id).catch(()=>{});state[type]=state[type].filter(x=>x.id!==id);save();render()}function newEvent(){resetAudio();let f=$('#eventForm');f.reset();f.date.value=selected;f.time.value='09:00';$('#modal').showModal()}let pendingAudio=null,previewUrl=null,validation=0,checking=false,activeSound=null,ringTimer=null;const submitAlarm=$('#eventForm button.primary');
 const dbAudio=new Promise((resolve,reject)=>{const r=indexedDB.open('chronos-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('tones');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});dbAudio.catch(()=>{});
 async function audioStore(mode,id,blob){let db=await dbAudio;return new Promise((resolve,reject)=>{let tx=db.transaction('tones',mode==='get'?'readonly':'readwrite'),store=tx.objectStore('tones'),r=mode==='get'?store.get(id):mode==='put'?store.put(blob,id):store.delete(id);tx.oncomplete=()=>resolve(r.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}

@@ -74,16 +74,16 @@ body{--neon-gradient:linear-gradient(105deg,#ffac04 0%,#ff5c00 50%,#ff0800 100%)
 .hero{background:radial-gradient(ellipse at top,#ff5c002b,transparent 70%),linear-gradient(90deg,#88888808 1px,transparent 1px),linear-gradient(#88888808 1px,transparent 1px);background-size:auto,48px 48px,48px 48px}
 body.light .hero{background:radial-gradient(ellipse at top,#ff78001a,transparent 70%),linear-gradient(90deg,#88888808 1px,transparent 1px),linear-gradient(#88888808 1px,transparent 1px);background-size:auto,48px 48px,48px 48px}
 
-/* Blush: superfícies rosadas e destaques suaves apenas no tema claro. */
-body.light{--bg:#fff5f7;--panel:#fffcfd;--line:#efd5df;--text:#38232e;--muted:#775764;--accent:#a43c59;--neon-gradient:linear-gradient(105deg,#fbd4cf,#f2a6b5 65%,#e88da5);--neon-glow:#d56a88;color-scheme:light}
+/* Pêssego: superfícies quentes e destaques suaves apenas no tema claro. */
+body.light{--bg:#fff1e9;--panel:#fffaf6;--line:#efd3c4;--text:#392920;--muted:#78584b;--accent:#a3462d;--neon-gradient:linear-gradient(105deg,#ffd9c2,#f5b69a 65%,#efa184);--neon-glow:#cf7956;color-scheme:light}
 body:not(.light){color-scheme:dark}
-body.light .primary{background:var(--neon-gradient);color:#542139;border:1px solid #e9a9b9}
-body.light .hero{background:radial-gradient(ellipse at top,#f2b6c866,transparent 72%),linear-gradient(90deg,#c47b9910 1px,transparent 1px),linear-gradient(#c47b9910 1px,transparent 1px);background-size:auto,48px 48px,48px 48px}
-body.light .shell{box-shadow:0 20px 70px #9d496514}
-body.light nav button.active,body.light .about-icon{background:#f6dce5}
-body.light .about-hero{background:radial-gradient(ellipse at top right,#f5c6d78c,transparent 72%),var(--panel)}
-body.light .about-cta{background:radial-gradient(ellipse at bottom,#f5c6d76b,transparent 75%),var(--panel)}
-@media(hover:hover){body.light button:not(:disabled):hover{outline-color:#d56a8870}}
-@keyframes button-border-fade-light{0%,100%{box-shadow:0 0 0 2px #d56a8800,0 0 12px 2px #d56a8800}50%{box-shadow:0 0 0 2px #d56a88bf,0 0 12px 2px #d56a8860}}
+body.light .primary{background:var(--neon-gradient);color:#592e20;border:1px solid #e8aa90}
+body.light .hero{background:radial-gradient(ellipse at top,#f7c6ac66,transparent 72%),linear-gradient(90deg,#c48a7010 1px,transparent 1px),linear-gradient(#c48a7010 1px,transparent 1px);background-size:auto,48px 48px,48px 48px}
+body.light .shell{box-shadow:0 20px 70px #9d654914}
+body.light nav button.active,body.light .about-icon{background:#f9dfd0}
+body.light .about-hero{background:radial-gradient(ellipse at top right,#f7cbb58c,transparent 72%),var(--panel)}
+body.light .about-cta{background:radial-gradient(ellipse at bottom,#f7cbb56b,transparent 75%),var(--panel)}
+@media(hover:hover){body.light button:not(:disabled):hover{outline-color:#cf795670}}
+@keyframes button-border-fade-light{0%,100%{box-shadow:0 0 0 2px #cf795600,0 0 12px 2px #cf795600}50%{box-shadow:0 0 0 2px #cf7956bf,0 0 12px 2px #cf795660}}
 /* Camada temporária exclusiva da troca de tema; nunca aplicada ao render. */
 .theme-veil{position:fixed;inset:0;z-index:2147483647;pointer-events:none;opacity:0;}

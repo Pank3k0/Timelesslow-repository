@@ -51,3 +51,6 @@ Tema claro rosado com destaques suaves; tema escuro neon preservado. A troca de 
 
 ### Timelesslow Pulse
 Novo toque padrão original de 3 segundos, com oito notas, timbre digital suave e ritmo animado. O teste toca uma vez; lembretes repetem até desativar.
+
+### Tema Pêssego (2.0.6)
+Tema claro em pêssego pastel, com cartões creme e destaques terracota. Tema escuro, toque Pulse e fade de troca de tema de 1 segundo preservados.

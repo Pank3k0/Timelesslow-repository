@@ -6,16 +6,16 @@ header{gap:12px}header .logo{margin-right:auto}.hero{padding:30px 20px}.hero h1{
 
 .metric-card:before,.timeline-dot{background:var(--neon-gradient)}
 
-body.light .welcome{background:radial-gradient(ellipse at right,#f5c6d777,transparent 68%),var(--panel)}
-body.light .tag{background:#f8dfe8;color:var(--accent)}
-body.light .bar-track i{background:linear-gradient(0deg,#fbd4cf,#e995ac)}
+body.light .welcome{background:radial-gradient(ellipse at right,#f7cbb577,transparent 68%),var(--panel)}
+body.light .tag{background:#fce4d5;color:var(--accent)}
+body.light .bar-track i{background:linear-gradient(0deg,#ffd9c2,#e99f7e)}
 
-/* Tema claro final: rosa visível, não apenas branco quente. */
-body.light{--bg:#fae8ef;--panel:#fff7fa;--line:#e6b9ca;--text:#402632;--muted:#795060;--accent:#a8325a;--neon-gradient:linear-gradient(105deg,#f8c5d4,#ed9ab5);--neon-glow:#d56a88;background:var(--bg)}
+/* Tema claro final: pêssego suave. */
+body.light{--bg:#ffede2;--panel:#fff8f3;--line:#eac3ae;--text:#402c23;--muted:#79564a;--accent:#a3462d;--neon-gradient:linear-gradient(105deg,#ffd4ba,#f1aa89);--neon-glow:#cf7956;background:var(--bg)}
 body.light .shell,body.light main{background:var(--bg)}
 body.light .card,body.light aside,body.light dialog,body.light input,body.light select,body.light textarea{background:var(--panel)}
-body.light .hero{background:radial-gradient(ellipse at top,#efabc5 0%,transparent 80%),var(--bg)}
-body.light .welcome{background:linear-gradient(115deg,#fff7fa,#f2c5d7)}
-body.light .primary{background:var(--neon-gradient);color:#552037;border:1px solid #df95ae}
-body.light nav button.active{background:#f1c5d7}
-body.light button:not(:disabled):hover{outline-color:#d56a8870}
+body.light .hero{background:radial-gradient(ellipse at top,#f6c5a9 0%,transparent 80%),var(--bg)}
+body.light .welcome{background:linear-gradient(115deg,#fff8f3,#f9d5bf)}
+body.light .primary{background:var(--neon-gradient);color:#592e20;border:1px solid #e7a98a}
+body.light nav button.active{background:#f8d6c1}
+body.light button:not(:disabled):hover{outline-color:#cf795670}

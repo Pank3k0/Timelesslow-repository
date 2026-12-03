@@ -54,3 +54,7 @@ Novo toque padrão original de 3 segundos, com oito notas, timbre digital suave 
 
 ### Tema Pêssego (2.0.6)
 Tema claro em pêssego pastel, com cartões creme e destaques terracota. Tema escuro, toque Pulse e fade de troca de tema de 1 segundo preservados.
+
+## Cores nas anotações
+A opção Pêssego foi substituída por Laranja; notas anteriormente pêssego passam a usar laranja automaticamente. O tema claro permanece pêssego.
+Escolha uma das oito cores ao criar ou editar uma nota. O filtro combina cor e pesquisa. Notas antigas sem cor usam o padrão. As cores são salvas junto às notas no armazenamento local.

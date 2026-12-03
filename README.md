@@ -58,3 +58,21 @@ Tema claro em pêssego pastel, com cartões creme e destaques terracota. Tema es
 ## Cores nas anotações
 A opção Pêssego foi substituída por Laranja; notas anteriormente pêssego passam a usar laranja automaticamente. O tema claro permanece pêssego.
 Escolha uma das oito cores ao criar ou editar uma nota. O filtro combina cor e pesquisa. Notas antigas sem cor usam o padrão. As cores são salvas junto às notas no armazenamento local.
+
+## Rodapé do criador
+Contato editável na seção site-footer do index.html.
+
+## Assinatura do rodapé
+Adicionados © 2026, todos os direitos reservados e Timelesslow™. O símbolo ™ não indica registro oficial de marca. Atualize index.html e css/style.css.
+
+## Notificações em segundo plano (Web Push)
+
+A interface continua estática no GitHub Pages. O servidor Node separado deve ficar ligado continuamente, com HTTPS e volume persistente. Não use cookies: eles não executam tarefas.
+
+1. Na pasta server, com Node 22.13+ instalado, execute `npm install` e `npm run keys`.
+2. Configure no ambiente do servidor `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (mailto: de contato do administrador), `SITE_ORIGIN` (ex.: https://usuario.github.io, sem caminho), `DB_PATH` (arquivo SQLite em volume persistente) e `PORT` conforme a hospedagem. Nunca publique a chave privada nem o banco. Execute `npm start`. Use uma instância ativa, sem suspensão, atrás de HTTPS. Em produção configure limites no proxy, monitore uso e restrinja inscrições conforme necessário; este backend é uma base de projeto, não um serviço auditado.
+3. Em `js/push-config.js`, coloque a URL HTTPS do servidor e publique o frontend completo no GitHub Pages. Não publique arquivos de dados do servidor.
+4. Abra o site, clique em Ativar avisos com site fechado e conceda permissão. No iOS 16.4+ adicione à tela de início e abra por esse ícone primeiro. Crie um lembrete futuro, aguarde a confirmação de sincronização e feche a página. Teste com alguns minutos de antecedência.
+5. Para desligar, use Desativar avisos enquanto estiver online. Alterações/exclusões só chegam ao servidor após sincronização; confira a confirmação antes de fechar. Cada navegador tem inscrição própria. Até 200 lembretes futuros por dispositivo, horizonte de um ano.
+
+O servidor guarda identificadores aleatórios, inscrição Web Push e horários UTC; não recebe títulos nem áudios. A notificação é genérica por privacidade. O servidor verifica a fila a cada segundo e reenvia em falhas transitórias; a entrega do push pode atrasar, depende de internet, permissões e sistema operacional. O toque personalizado contínuo só é possível com a página ativa e reprodução permitida. O service worker não é um despertador nativo. O manifesto permite instalação, não garante funcionamento offline. O backend precisa ser configurado; enquanto isso, as notificações locais seguem disponíveis.

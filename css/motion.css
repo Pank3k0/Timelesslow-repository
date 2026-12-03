@@ -1,0 +1,27 @@
+/* Microinterações: nunca animar #view, main, .shell ou cartões ao renderizar. */
+@property --progress { syntax:'<percentage>'; inherits:false; initial-value:100%; }
+:root { --motion-ease:cubic-bezier(.2,.7,.25,1); }
+body .card,body .project,body .item,body .connection-grid article,body .footer-social {transition:border-color .45s var(--motion-ease),box-shadow .55s var(--motion-ease),background-color .4s ease!important;}
+body input,body select,body textarea {transition:border-color .3s ease,box-shadow .4s ease,background-color .35s ease!important;}
+body input:focus,body select:focus,body textarea:focus {box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent);}
+body button {transition:outline-color .4s ease,border-color .4s ease,background-color .4s ease,color .35s ease!important;}
+body .note-swatch span {transition:transform .35s var(--motion-ease),outline-offset .35s ease,box-shadow .35s ease!important;}
+body .note-swatch input:checked+span {transform:scale(1.12);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 25%,transparent);}
+body .sheet-grid td,body .sheet-grid th {transition:background-color .25s ease,box-shadow .3s ease,color .25s ease!important;}
+body .focus-ring {transition:--progress .45s linear!important;}
+body .bar-track i {transition:height .55s var(--motion-ease),filter .35s ease!important;}
+body progress {accent-color:var(--accent);}
+body .timeline-dot {transition:box-shadow .4s ease!important;}
+body .brand-icon,body .footer-icon {transition:filter .55s ease,transform .55s var(--motion-ease)!important;}
+body .footer-social svg {transition:transform .4s var(--motion-ease)!important;}
+@media (hover:hover) and (pointer:fine){
+ body .card:hover,body .project:hover,body .connection-grid article:hover {border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 0 16px color-mix(in srgb,var(--accent) 7%,transparent);}
+ body .item:hover {background-color:color-mix(in srgb,var(--accent) 4%,transparent);}
+ body nav button:hover:not(.active){background-color:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--text);}
+ body .note-swatch:hover span {transform:scale(1.15);}
+ body .bar-track:hover i{filter:brightness(1.3);}
+ body .timeline-row:hover .timeline-dot{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 17%,transparent);}
+ body .logo:hover .brand-icon,body .footer-bottom:hover .footer-icon{filter:drop-shadow(0 0 7px var(--accent));transform:rotate(-7deg);}
+ body .footer-social:hover svg{transform:rotate(-8deg) scale(1.08);}
+}
+@media(prefers-reduced-motion:reduce){body *,body *::before,body *::after{transition:none!important;animation:none!important;}}

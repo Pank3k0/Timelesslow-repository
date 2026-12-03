@@ -76,3 +76,12 @@ A interface continua estática no GitHub Pages. O servidor Node separado deve fi
 5. Para desligar, use Desativar avisos enquanto estiver online. Alterações/exclusões só chegam ao servidor após sincronização; confira a confirmação antes de fechar. Cada navegador tem inscrição própria. Até 200 lembretes futuros por dispositivo, horizonte de um ano.
 
 O servidor guarda identificadores aleatórios, inscrição Web Push e horários UTC; não recebe títulos nem áudios. A notificação é genérica por privacidade. O servidor verifica a fila a cada segundo e reenvia em falhas transitórias; a entrega do push pode atrasar, depende de internet, permissões e sistema operacional. O toque personalizado contínuo só é possível com a página ativa e reprodução permitida. O service worker não é um despertador nativo. O manifesto permite instalação, não garante funcionamento offline. O backend precisa ser configurado; enquanto isso, as notificações locais seguem disponíveis.
+
+### Identificação das planilhas
+Cabeçalhos fixos, linhas alternadas, destaque de linha e coluna e endereço da célula selecionada (A1, B2...). Os dados e fórmulas existentes permanecem no armazenamento local.
+
+### Motion Update
+Microinterações localizadas em `css/motion.css` e `js/motion.js`. Inclui foco, hover, paleta de notas, planilha, cronômetro, notificações e abertura de diálogos; não anima a entrada da tela a cada render. Respeita a preferência de movimento reduzido. Publique também os dois arquivos novos e o index.html.
+
+## Transição entre abas
+Fade de entrada de 420 ms com deslocamento vertical de 5 px, exclusivamente quando `go()` muda a aba ativa. Atualizações internas não reiniciam a animação. Respeita movimento reduzido e cancela transições anteriores em navegação rápida.

@@ -85,3 +85,10 @@ Microinterações localizadas em `css/motion.css` e `js/motion.js`. Inclui foco,
 
 ## Transição entre abas
 Fade de entrada de 420 ms com deslocamento vertical de 5 px, exclusivamente quando `go()` muda a aba ativa. Atualizações internas não reiniciam a animação. Respeita movimento reduzido e cancela transições anteriores em navegação rápida.
+
+
+### Fundo animado (2.5)
+Camada ambiente CSS com três luzes em movimento no desktop e duas no celular. Respeita movimento reduzido e acompanha o tema. A camada não recebe cliques nem altera a navegação. Publique index.html e css/ambient.css.
+
+## Mobile Experience
+Menu inferior, ferramentas em Mais, cartões recolhíveis, criação rápida, notificações e rodapé compactos em telas até 760 px.

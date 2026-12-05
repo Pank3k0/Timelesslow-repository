@@ -111,3 +111,8 @@ Feriados nacionais brasileiros fixos e Paixão de Cristo calculada por ano, conf
 
 ## Cronômetros independentes (3.6)
 Alternar entre foco e intervalo conserva o tempo restante de cada modo. O modo que sai da tela deixa de contar; ao voltar, retoma automaticamente se estava rodando, ou permanece pausado. A primeira visita ao intervalo aguarda Iniciar. Reiniciar afeta apenas o modo atual; alterar as durações reinicia ambos. Os estados são salvos com os demais dados locais.
+
+## Limpar planilha
+Na aba Planilhas, use Limpar planilha e confirme. Todos os valores e fórmulas são apagados, mantendo a quantidade de linhas e colunas. Exporte o CSV antes se desejar guardar uma cópia.
+
+A opção Limpar planilha restaura uma grade vazia de 3 × 3, removendo todas as células adicionais e fórmulas.

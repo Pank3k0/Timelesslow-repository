@@ -6,6 +6,26 @@ header{gap:12px}header .logo{margin-right:auto}.hero{padding:30px 20px}.hero h1{
 
 .metric-card:before,.timeline-dot{background:var(--neon-gradient)}
 
-body.light .welcome{background:radial-gradient(ellipse at right,#f5c6d777,transparent 68%),var(--panel)}
-body.light .tag{background:#f8dfe8;color:var(--accent)}
-body.light .bar-track i{background:linear-gradient(0deg,#fbd4cf,#e995ac)}
+body.light .welcome{background:radial-gradient(ellipse at right,#f7cbb577,transparent 68%),var(--panel)}
+body.light .tag{background:#fce4d5;color:var(--accent)}
+body.light .bar-track i{background:linear-gradient(0deg,#ffd9c2,#e99f7e)}
+
+/* Tema claro final: pêssego suave. */
+body.light{--bg:#ffede2;--panel:#fff8f3;--line:#eac3ae;--text:#402c23;--muted:#79564a;--accent:#a3462d;--neon-gradient:linear-gradient(105deg,#ffd4ba,#f1aa89);--neon-glow:#cf7956;background:var(--bg)}
+body.light .shell,body.light main{background:var(--bg)}
+body.light .card,body.light aside,body.light dialog,body.light input,body.light select,body.light textarea{background:var(--panel)}
+body.light .hero{background:radial-gradient(ellipse at top,#f6c5a9 0%,transparent 80%),var(--bg)}
+body.light .welcome{background:linear-gradient(115deg,#fff8f3,#f9d5bf)}
+body.light .primary{background:var(--neon-gradient);color:#592e20;border:1px solid #e7a98a}
+body.light nav button.active{background:#f8d6c1}
+body.light button:not(:disabled):hover{outline-color:#cf795670}
+
+/* Cores individuais das notas — sem animação de entrada. */
+.note-palette{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;margin:0}.note-palette legend{padding:0 6px;color:var(--muted);font-size:13px}.note-swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:10px}.note-swatch{position:relative;display:flex!important;flex-direction:column;align-items:center;gap:6px!important;cursor:pointer;text-align:center}.note-swatch input{position:absolute;opacity:0;width:1px!important;height:1px}.note-swatch span{width:36px;height:36px;border-radius:50%;background:var(--note-color,var(--panel));border:2px solid var(--line);display:grid;place-items:center}.note-swatch input:checked+span{outline:2px solid var(--accent);outline-offset:3px}.note-swatch input:checked+span:after{content:'✓';color:#201713;font-weight:bold;text-shadow:0 0 3px white}.note-swatch[data-color=default] input:checked+span:after{color:var(--text);text-shadow:none}.note-swatch input:focus-visible+span{outline:3px solid var(--accent);outline-offset:4px}.note-swatch small{font-size:11px}.note-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}.note-tools .search{flex:1 1 200px;margin:0}.note-tools label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}.colored-note:not([data-color=default]){border-top:4px solid var(--note-color);background:linear-gradient(145deg,var(--note-tint),transparent 85%),var(--panel)}.colored-note h3{overflow-wrap:anywhere}.colored-note[hidden],#noteFilterEmpty[hidden]{display:none!important}
+[data-color="peach"]{--note-color:#ff7800;--note-tint:#ff780022} body.light [data-color="peach"]{--note-tint:#ff780055}
+[data-color="pink"]{--note-color:#f29abb;--note-tint:#f29abb22} body.light [data-color="pink"]{--note-tint:#f29abb55}
+[data-color="yellow"]{--note-color:#efd16f;--note-tint:#efd16f22} body.light [data-color="yellow"]{--note-tint:#efd16f55}
+[data-color="green"]{--note-color:#83cea4;--note-tint:#83cea422} body.light [data-color="green"]{--note-tint:#83cea455}
+[data-color="blue"]{--note-color:#85b9f4;--note-tint:#85b9f422} body.light [data-color="blue"]{--note-tint:#85b9f455}
+[data-color="purple"]{--note-color:#bb9beb;--note-tint:#bb9beb22} body.light [data-color="purple"]{--note-tint:#bb9beb55}
+[data-color="gray"]{--note-color:#a9aeb9;--note-tint:#a9aeb922} body.light [data-color="gray"]{--note-tint:#a9aeb955}

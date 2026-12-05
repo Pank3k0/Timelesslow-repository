@@ -1,0 +1,6 @@
+/* Cabeçalho e introdução: ajustes localizados. */
+.hero h1{line-height:1.12;letter-spacing:-.045em}.hero h1 span{display:block}.hero h1 span+span{margin-top:3px}
+#desktopAlerts{display:none}body>.push-settings{display:none}body>.push-settings.mobile-open{display:block}
+@media(min-width:761px){body>header{justify-content:flex-start;gap:10px;position:relative}body>header .logo{margin-right:auto}#desktopAlerts{display:inline-flex;align-items:center;gap:7px}body>.push-settings.desktop-open{display:block;position:absolute;right:5%;top:78px;z-index:35;width:min(420px,90vw);margin:0;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px #0005}body>.push-settings:not(.desktop-open){display:none}body>header #mobileAlerts,body #mobileNav,body #mobileAdd{display:none}}
+@media(max-width:760px){#desktopAlerts{display:none!important}body>.push-settings:not(.mobile-open){display:none}}
+#nav button .nav-mark{flex:0 0 32px;display:grid;place-items:center}#nav button .nav-mark svg{width:18px;height:18px}#nav button>span:last-child{flex:1}header .ui-icon{width:18px;height:18px;flex:none}#mobileNav button .ui-icon{width:20px;height:20px}.hero .with-icon{gap:8px}.hero .with-icon .ui-icon{width:18px;height:18px}

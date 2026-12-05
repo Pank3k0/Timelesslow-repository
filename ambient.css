@@ -1,0 +1,17 @@
+/* Ambiente visual: camada independente, sem animar o conteúdo. */
+body{isolation:isolate;--ambient-a:rgba(255,92,0,.29);--ambient-b:rgba(255,30,12,.20);--ambient-c:rgba(255,158,42,.17);--ambient-grid:rgba(255,143,90,.045)}
+body.light{--ambient-a:rgba(242,149,112,.32);--ambient-b:rgba(235,139,157,.23);--ambient-c:rgba(255,190,130,.31);--ambient-grid:rgba(163,70,45,.045)}
+body .ambient-background{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict;}
+body .ambient-background .ambient-orb{position:absolute;display:block;width:min(105vw,1000px);height:min(95vh,850px);border-radius:50%;background:radial-gradient(ellipse at center,var(--ambient-a) 0%,transparent 69%);will-change:transform;animation:ambient-drift-a 23s ease-in-out infinite alternate!important;}
+body .ambient-background .ambient-orb:nth-child(1){top:-32%;left:-30%;}
+body .ambient-background .ambient-orb:nth-child(2){bottom:-32%;right:-30%;background:radial-gradient(ellipse at center,var(--ambient-b),transparent 69%);animation:ambient-drift-b 31s ease-in-out infinite alternate!important;}
+body .ambient-background .ambient-orb:nth-child(3){top:12%;right:-25%;background:radial-gradient(ellipse at center,var(--ambient-c),transparent 69%);animation:ambient-drift-c 27s ease-in-out infinite alternate!important;}
+body .ambient-background .ambient-grid{position:absolute;inset:0;background-image:linear-gradient(var(--ambient-grid) 1px,transparent 1px),linear-gradient(90deg,var(--ambient-grid) 1px,transparent 1px);background-size:64px 64px;}
+@keyframes ambient-drift-a{from{transform:translate3d(0,0,0) scale(.95)}to{transform:translate3d(29vw,21vh,0) scale(1.16)}}
+@keyframes ambient-drift-b{from{transform:translate3d(0,0,0) scale(1.05)}to{transform:translate3d(-28vw,-25vh,0) scale(.88)}}
+@keyframes ambient-drift-c{from{transform:translate3d(0,0,0) scale(.88)}to{transform:translate3d(-38vw,18vh,0) scale(1.12)}}
+/* Deixa a iluminação aparecer discretamente através da estrutura. */
+body .shell{background:color-mix(in srgb,var(--panel) 89%,transparent)}
+body .site-footer{background:color-mix(in srgb,var(--bg) 78%,transparent)}
+@media(max-width:760px){body .ambient-background .ambient-orb{width:145vw;height:75vh;}body .ambient-background .ambient-orb:nth-child(3){display:none;}body .ambient-background .ambient-grid{background-size:48px 48px;}}
+@media(prefers-reduced-motion:reduce){body .ambient-background .ambient-orb{animation:none!important;will-change:auto;}}

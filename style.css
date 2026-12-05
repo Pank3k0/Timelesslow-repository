@@ -74,16 +74,80 @@ body{--neon-gradient:linear-gradient(105deg,#ffac04 0%,#ff5c00 50%,#ff0800 100%)
 .hero{background:radial-gradient(ellipse at top,#ff5c002b,transparent 70%),linear-gradient(90deg,#88888808 1px,transparent 1px),linear-gradient(#88888808 1px,transparent 1px);background-size:auto,48px 48px,48px 48px}
 body.light .hero{background:radial-gradient(ellipse at top,#ff78001a,transparent 70%),linear-gradient(90deg,#88888808 1px,transparent 1px),linear-gradient(#88888808 1px,transparent 1px);background-size:auto,48px 48px,48px 48px}
 
-/* Blush: superfícies rosadas e destaques suaves apenas no tema claro. */
-body.light{--bg:#fff5f7;--panel:#fffcfd;--line:#efd5df;--text:#38232e;--muted:#775764;--accent:#a43c59;--neon-gradient:linear-gradient(105deg,#fbd4cf,#f2a6b5 65%,#e88da5);--neon-glow:#d56a88;color-scheme:light}
+/* Pêssego: superfícies quentes e destaques suaves apenas no tema claro. */
+body.light{--bg:#fff1e9;--panel:#fffaf6;--line:#efd3c4;--text:#392920;--muted:#78584b;--accent:#a3462d;--neon-gradient:linear-gradient(105deg,#ffd9c2,#f5b69a 65%,#efa184);--neon-glow:#cf7956;color-scheme:light}
 body:not(.light){color-scheme:dark}
-body.light .primary{background:var(--neon-gradient);color:#542139;border:1px solid #e9a9b9}
-body.light .hero{background:radial-gradient(ellipse at top,#f2b6c866,transparent 72%),linear-gradient(90deg,#c47b9910 1px,transparent 1px),linear-gradient(#c47b9910 1px,transparent 1px);background-size:auto,48px 48px,48px 48px}
-body.light .shell{box-shadow:0 20px 70px #9d496514}
-body.light nav button.active,body.light .about-icon{background:#f6dce5}
-body.light .about-hero{background:radial-gradient(ellipse at top right,#f5c6d78c,transparent 72%),var(--panel)}
-body.light .about-cta{background:radial-gradient(ellipse at bottom,#f5c6d76b,transparent 75%),var(--panel)}
-@media(hover:hover){body.light button:not(:disabled):hover{outline-color:#d56a8870}}
-@keyframes button-border-fade-light{0%,100%{box-shadow:0 0 0 2px #d56a8800,0 0 12px 2px #d56a8800}50%{box-shadow:0 0 0 2px #d56a88bf,0 0 12px 2px #d56a8860}}
+body.light .primary{background:var(--neon-gradient);color:#592e20;border:1px solid #e8aa90}
+body.light .hero{background:radial-gradient(ellipse at top,#f7c6ac66,transparent 72%),linear-gradient(90deg,#c48a7010 1px,transparent 1px),linear-gradient(#c48a7010 1px,transparent 1px);background-size:auto,48px 48px,48px 48px}
+body.light .shell{box-shadow:0 20px 70px #9d654914}
+body.light nav button.active,body.light .about-icon{background:#f9dfd0}
+body.light .about-hero{background:radial-gradient(ellipse at top right,#f7cbb58c,transparent 72%),var(--panel)}
+body.light .about-cta{background:radial-gradient(ellipse at bottom,#f7cbb56b,transparent 75%),var(--panel)}
+@media(hover:hover){body.light button:not(:disabled):hover{outline-color:#cf795670}}
+@keyframes button-border-fade-light{0%,100%{box-shadow:0 0 0 2px #cf795600,0 0 12px 2px #cf795600}50%{box-shadow:0 0 0 2px #cf7956bf,0 0 12px 2px #cf795660}}
 /* Camada temporária exclusiva da troca de tema; nunca aplicada ao render. */
 .theme-veil{position:fixed;inset:0;z-index:2147483647;pointer-events:none;opacity:0;}
+
+/* Rodapé institucional responsivo */
+.site-footer{padding:0 0 24px;border-top:1px solid var(--line);background:var(--bg);text-align:left;color:var(--muted)}
+.footer-content,.footer-bottom{width:94%;max-width:1350px;margin:auto}
+.footer-content{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,6vw,88px);padding:38px 12px}
+.footer-content small{color:var(--accent);letter-spacing:2px;font-weight:700}.site-footer h2{font-size:22px;color:var(--text);margin:10px 0}.site-footer p{line-height:1.7;margin:0 0 16px;max-width:590px}
+.footer-social{display:inline-flex;align-items:center;gap:12px;padding:12px 16px;min-height:48px;max-width:100%;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--accent);text-decoration:none;transition:border-color .5s ease,box-shadow .75s ease}
+.footer-social:hover,.footer-social:focus-visible{border-color:var(--accent);box-shadow:0 0 14px color-mix(in srgb,var(--accent) 32%,transparent)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:18px 12px 0;font-size:12px}
+@media(max-width:760px){.footer-content{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 8px}.footer-bottom{padding:16px 8px 0}.footer-bottom button{margin:0}.footer-social{width:100%;max-width:340px}.footer-social span:last-child{margin-left:auto}}
+
+/* Assinatura e direitos autorais */
+.brand-tm{font-size:.65em;vertical-align:super;color:var(--accent)}
+.footer-legal{width:94%;max-width:1350px;margin:16px auto 0;padding:12px 12px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:760px){.footer-legal{padding:12px 8px 0;flex-direction:column;gap:4px}}
+
+.push-settings{max-width:1200px;margin:12px auto;padding:12px 20px;color:var(--text);border-bottom:1px solid var(--border)}.push-settings p{font-size:.85rem;margin:8px 0}.push-settings small{font-size:.75rem;opacity:.85}.push-settings button[hidden]{display:none}
+
+/* Identificação visual da planilha */
+.sheet-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 12px;margin:10px 0 0;border:1px solid var(--line);border-radius:10px 10px 0 0;background:var(--panel)}
+.sheet-toolbar output{min-width:56px;text-align:center;padding:5px 12px;border:1px solid var(--line);border-radius:6px;color:var(--accent);font-weight:750;font-variant-numeric:tabular-nums}
+.sheet-grid{max-height:65vh;overflow:auto;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;isolation:isolate}
+.sheet-grid table{border-collapse:separate;border-spacing:0;min-width:100%;width:max-content}
+.sheet-grid td,.sheet-grid th{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 12px}
+.sheet-grid th{background:var(--panel);color:var(--muted);font-weight:700;text-align:center;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 100px color-mix(in srgb,var(--accent) 7%,transparent)}
+.sheet-grid thead th{position:sticky;top:0;z-index:3}
+.sheet-grid tbody th{position:sticky;left:0;z-index:2;min-width:44px}
+.sheet-grid thead .sheet-corner{left:0;z-index:4;min-width:44px}
+.sheet-grid td{min-width:110px;background:var(--panel)}
+.sheet-grid tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--panel) 96%,var(--accent))}
+.sheet-grid th.sheet-axis{color:var(--text);box-shadow:inset 0 0 0 100px color-mix(in srgb,var(--accent) 24%,transparent)}
+.sheet-grid td.sheet-selected,.sheet-grid td:focus{outline:0;box-shadow:inset 0 0 0 2px var(--accent);background:color-mix(in srgb,var(--panel) 92%,var(--accent))}
+
+/* Ícones personalizados do Timelesslow */
+.ui-icon{width:1.05rem;height:1.05rem;flex:none;display:inline-block;vertical-align:middle} .with-icon,.nav-button,.footer-social,.mobile-menu-group button,#mobileNav button,.top button,.item button{display:inline-flex;align-items:center;gap:.58rem} .icon-only{display:inline-grid;place-items:center;padding:0;width:44px;min-width:44px;height:44px} .icon-only .ui-icon{width:1.12rem;height:1.12rem} nav button svg,.about-icon .ui-icon{color:inherit} .nav-button span:last-child{flex:1} #ringPanel h3{display:flex;align-items:center;gap:.55rem} .list-icon{display:inline-flex;align-items:center;justify-content:center;min-width:20px} .about-icon{padding:0} .about-icon .ui-icon{width:1.35rem;height:1.35rem} .footer-social .ui-icon:last-child{margin-left:auto} .mobile-heading button.icon-only,.site-footer .icon-only{width:38px;min-width:38px;height:38px} .hero .with-icon,.footer-bottom .about-link,.top .with-icon{justify-content:center} #mobileAdd.icon-only{border-radius:999px} #mobileNav button .ui-icon,.mobile-menu-group button .ui-icon,nav button .ui-icon{width:1rem;height:1rem} @media(max-width:760px){#theme.with-icon span,#enableNotifications.with-icon span{display:none} #theme.with-icon,#enableNotifications.with-icon,#mobileAlerts.icon-only{justify-content:center} nav button,.nav-button{justify-content:center} nav button span:last-child{display:block}}
+
+/* SVG navigation: labels retain their natural width. */
+#nav button{display:flex;align-items:center;gap:10px}#nav button .ui-icon{width:19px;height:19px;flex-shrink:0}#nav button span{flex:1;text-align:left}
+
+
+/* Sistema de ícones personalizados */
+.icon-wrap{display:inline-grid;place-items:center;width:1.95rem;height:1.95rem;border-radius:.82rem;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 16%,transparent),color-mix(in srgb,var(--accent) 7%,transparent));border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.08);flex:none}
+.icon-wrap .ui-icon{width:1rem;height:1rem;color:var(--accent)}
+.nav-mark{width:2rem;height:2rem;border-radius:.9rem}
+.about-mark{width:2.5rem;height:2.5rem;border-radius:1rem}
+.about-mark .ui-icon{width:1.15rem;height:1.15rem}
+.action-mark{width:1.75rem;height:1.75rem;border-radius:.8rem;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.18)}
+.mobile-mark{width:2.1rem;height:2.1rem;border-radius:.95rem}
+.mobile-mark .ui-icon{width:1.05rem;height:1.05rem}
+body.light .icon-wrap{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 10%,#fff),color-mix(in srgb,var(--accent) 4%,#fff8f3));border-color:color-mix(in srgb,var(--accent) 22%,var(--line))}
+body.light .action-mark{background:linear-gradient(180deg,#ffffff,#fff7f2)}
+#nav button,#mobileNav button,.mobile-menu-group button{display:flex;align-items:center;gap:.72rem}
+#nav button .icon-wrap{margin-right:1px}#nav button span:last-child{text-align:left}
+#mobileNav button .icon-wrap,#mobileMenuItems .icon-wrap{margin:0 auto}#mobileNav button{gap:6px}
+#mobileNav button .mobile-mark{width:2.05rem;height:2.05rem}.mobile-menu-group button .mobile-mark{margin:0}
+button.with-icon .icon-wrap, .text-button.with-icon .icon-wrap, .primary.with-icon .icon-wrap{margin-right:.02rem}
+.icon-only{display:inline-grid;place-items:center} .icon-only .ui-icon{width:1.05rem;height:1.05rem}
+.calendar-nav{display:flex;gap:6px}
+.item .icon-only,.form .icon-only,.row .icon-only{border-radius:10px}
+.footer-social.mini{padding:10px 12px;gap:10px;font-size:13px;min-height:0}.footer-social.mini .icon-wrap{width:1.7rem;height:1.7rem}.footer-social.mini .icon-wrap .ui-icon{width:.92rem;height:.92rem}
+#mobileCreateItems button{display:flex;align-items:center;gap:.7rem;justify-content:flex-start}
+@media(max-width:760px){#mobileNav button{padding:6px 2px}#mobileNav button .icon-wrap{margin-bottom:1px}#mobileNav button span:last-child{text-align:center}.mobile-menu-group button{justify-content:flex-start}.mobile-menu-group button .mobile-mark{margin-right:.2rem}}
+
+body button.sheet-reset{color:#ff8989;border-color:#a64c4c}body.light button.sheet-reset{color:#a62b32;border-color:#d69a98}body button.sheet-reset:hover{background:color-mix(in srgb,#e14b4b 12%,var(--panel))}

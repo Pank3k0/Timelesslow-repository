@@ -1,0 +1,1 @@
+Extraia o ZIP inteiro antes de abrir index.html. Publique todos os arquivos e pastas na raiz do GitHub Pages. Para abrir sem extrair pastas, use o HTML autônomo fornecido separadamente; notificações em segundo plano exigem hospedagem HTTPS e servidor configurado.

@@ -92,3 +92,22 @@ Camada ambiente CSS com três luzes em movimento no desktop e duas no celular. R
 
 ## Mobile Experience
 Menu inferior, ferramentas em Mais, cartões recolhíveis, criação rápida, notificações e rodapé compactos em telas até 760 px.
+
+
+## Atualização
+- Emojis substituídos por ícones SVG personalizados em menu, cabeçalho, navegação mobile, alarme, botões principais e seção Sobre.
+
+
+## Projeto final — Desafio Web Real
+Landing page institucional com quatro seções de conteúdo (desafio, solução, benefícios, identidade e propósito), CTA para o painel e navegação por âncoras. No celular, o painel permanece prioritário e a apresentação fica acessível em Conheça o Timelesslow. Público-alvo: estudantes e profissionais que buscam organização e equilíbrio. As integrações externas mantêm suas limitações anteriores.
+
+
+## Ícones personalizados v2
+Conjunto de ícones SVG próprio do Timelesslow, aplicado no menu lateral, menu inferior mobile, botões de ação, calendário, tarefas, metas, mensagens, integração e seção Sobre. Símbolos soltos como ×, +, setas e emojis foram substituídos por ícones consistentes com a identidade do projeto.
+
+## Calendário 3.4
+Feriados nacionais brasileiros fixos e Paixão de Cristo calculada por ano, conforme calendário federal de 2026. Não inclui feriados estaduais, municipais ou pontos facultativos. Cores individuais, ícone SVG para aniversário e eventos sem alarme (sem push). Registros anteriores mantêm alarmes ativos e cor laranja por padrão.
+
+
+## Cronômetros independentes (3.6)
+Alternar entre foco e intervalo conserva o tempo restante de cada modo. O modo que sai da tela deixa de contar; ao voltar, retoma automaticamente se estava rodando, ou permanece pausado. A primeira visita ao intervalo aguarda Iniciar. Reiniciar afeta apenas o modo atual; alterar as durações reinicia ambos. Os estados são salvos com os demais dados locais.

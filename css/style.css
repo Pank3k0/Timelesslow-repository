@@ -119,3 +119,33 @@ body.light .about-cta{background:radial-gradient(ellipse at bottom,#f7cbb56b,tra
 .sheet-grid tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--panel) 96%,var(--accent))}
 .sheet-grid th.sheet-axis{color:var(--text);box-shadow:inset 0 0 0 100px color-mix(in srgb,var(--accent) 24%,transparent)}
 .sheet-grid td.sheet-selected,.sheet-grid td:focus{outline:0;box-shadow:inset 0 0 0 2px var(--accent);background:color-mix(in srgb,var(--panel) 92%,var(--accent))}
+
+/* Ícones personalizados do Timelesslow */
+.ui-icon{width:1.05rem;height:1.05rem;flex:none;display:inline-block;vertical-align:middle} .with-icon,.nav-button,.footer-social,.mobile-menu-group button,#mobileNav button,.top button,.item button{display:inline-flex;align-items:center;gap:.58rem} .icon-only{display:inline-grid;place-items:center;padding:0;width:44px;min-width:44px;height:44px} .icon-only .ui-icon{width:1.12rem;height:1.12rem} nav button svg,.about-icon .ui-icon{color:inherit} .nav-button span:last-child{flex:1} #ringPanel h3{display:flex;align-items:center;gap:.55rem} .list-icon{display:inline-flex;align-items:center;justify-content:center;min-width:20px} .about-icon{padding:0} .about-icon .ui-icon{width:1.35rem;height:1.35rem} .footer-social .ui-icon:last-child{margin-left:auto} .mobile-heading button.icon-only,.site-footer .icon-only{width:38px;min-width:38px;height:38px} .hero .with-icon,.footer-bottom .about-link,.top .with-icon{justify-content:center} #mobileAdd.icon-only{border-radius:999px} #mobileNav button .ui-icon,.mobile-menu-group button .ui-icon,nav button .ui-icon{width:1rem;height:1rem} @media(max-width:760px){#theme.with-icon span,#enableNotifications.with-icon span{display:none} #theme.with-icon,#enableNotifications.with-icon,#mobileAlerts.icon-only{justify-content:center} nav button,.nav-button{justify-content:center} nav button span:last-child{display:block}}
+
+/* SVG navigation: labels retain their natural width. */
+#nav button{display:flex;align-items:center;gap:10px}#nav button .ui-icon{width:19px;height:19px;flex-shrink:0}#nav button span{flex:1;text-align:left}
+
+
+/* Sistema de ícones personalizados */
+.icon-wrap{display:inline-grid;place-items:center;width:1.95rem;height:1.95rem;border-radius:.82rem;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 16%,transparent),color-mix(in srgb,var(--accent) 7%,transparent));border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.08);flex:none}
+.icon-wrap .ui-icon{width:1rem;height:1rem;color:var(--accent)}
+.nav-mark{width:2rem;height:2rem;border-radius:.9rem}
+.about-mark{width:2.5rem;height:2.5rem;border-radius:1rem}
+.about-mark .ui-icon{width:1.15rem;height:1.15rem}
+.action-mark{width:1.75rem;height:1.75rem;border-radius:.8rem;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.18)}
+.mobile-mark{width:2.1rem;height:2.1rem;border-radius:.95rem}
+.mobile-mark .ui-icon{width:1.05rem;height:1.05rem}
+body.light .icon-wrap{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 10%,#fff),color-mix(in srgb,var(--accent) 4%,#fff8f3));border-color:color-mix(in srgb,var(--accent) 22%,var(--line))}
+body.light .action-mark{background:linear-gradient(180deg,#ffffff,#fff7f2)}
+#nav button,#mobileNav button,.mobile-menu-group button{display:flex;align-items:center;gap:.72rem}
+#nav button .icon-wrap{margin-right:1px}#nav button span:last-child{text-align:left}
+#mobileNav button .icon-wrap,#mobileMenuItems .icon-wrap{margin:0 auto}#mobileNav button{gap:6px}
+#mobileNav button .mobile-mark{width:2.05rem;height:2.05rem}.mobile-menu-group button .mobile-mark{margin:0}
+button.with-icon .icon-wrap, .text-button.with-icon .icon-wrap, .primary.with-icon .icon-wrap{margin-right:.02rem}
+.icon-only{display:inline-grid;place-items:center} .icon-only .ui-icon{width:1.05rem;height:1.05rem}
+.calendar-nav{display:flex;gap:6px}
+.item .icon-only,.form .icon-only,.row .icon-only{border-radius:10px}
+.footer-social.mini{padding:10px 12px;gap:10px;font-size:13px;min-height:0}.footer-social.mini .icon-wrap{width:1.7rem;height:1.7rem}.footer-social.mini .icon-wrap .ui-icon{width:.92rem;height:.92rem}
+#mobileCreateItems button{display:flex;align-items:center;gap:.7rem;justify-content:flex-start}
+@media(max-width:760px){#mobileNav button{padding:6px 2px}#mobileNav button .icon-wrap{margin-bottom:1px}#mobileNav button span:last-child{text-align:center}.mobile-menu-group button{justify-content:flex-start}.mobile-menu-group button .mobile-mark{margin-right:.2rem}}
